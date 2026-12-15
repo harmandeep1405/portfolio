@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { profile } from '../data.js'
 
-const API = import.meta.env.VITE_API_URL || ''
+const ENDPOINT = 'https://formspree.io/f/mljnnppw' 
 const empty = { name: '', email: '', message: '' }
 
 export default function Contact() {
@@ -16,13 +16,13 @@ export default function Contact() {
     setStatus('sending')
     setError('')
     try {
-      const res = await fetch(`${API}/api/contact`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(form),
-      })
-      const data = await res.json()
-      if (!res.ok) throw new Error(data.error || 'Could not send your message.')
+      const res = await fetch(ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify(form),
+    })
+    const data = await res.json()
+    if (!res.ok) throw new Error(data.errors?.[0]?.message || 'Could not send your message.')
       setForm(empty)
       setStatus('sent')
     } catch (err) {
